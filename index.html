@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionAssist 2025 | Pro. Oltre la visione.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter (Simile a SF Pro) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        apple: {
+                            bg: '#f5f5f7', // Sfondo classico Apple
+                            text: '#1d1d1f', // Nero Apple
+                            blue: '#0071e3', // Blu Link/Action
+                            blueDark: '#005bb5',
+                            dark: '#161617', // Sfondo Scuro Pro
+                        }
+                    },
+                    backdropBlur: {
+                        xs: '2px',
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f5f5f7;
+            color: #1d1d1f;
+        }
+
+        /* Navbar Glass Effect Apple Style */
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Card Styles */
+        .apple-card {
+            background: white;
+            border-radius: 30px; /* Bordi molto arrotondati */
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s ease;
+        }
+        .apple-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+        }
+
+        .apple-card.dark {
+            background: #000;
+            color: #f5f5f7;
+        }
+
+        /* 3D Cube Clean Style (Titanium Look) */
+        .scene { perspective: 1000px; width: 100%; height: 350px; display: flex; justify-content: center; align-items: center; }
+        .cube-container { width: 280px; height: 180px; position: relative; transform-style: preserve-3d; cursor: grab; transition: transform 0.1s ease-out; }
+        .cube-container:active { cursor: grabbing; }
+
+        .glass-frame {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(150, 150, 150, 0.5); /* Titanium look */
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            backface-visibility: visible;
+        }
+        .frame-front {
+            width: 260px; height: 90px; transform: translateZ(50px); border-radius: 24px;
+            display: flex; justify-content: space-around; align-items: center;
+            background: linear-gradient(135deg, rgba(230,230,230,0.4) 0%, rgba(200,200,200,0.1) 100%);
+        }
+        .lens { width: 90px; height: 60px; background: #000; border-radius: 18px; position: relative; opacity: 0.8; }
+        .lens::after { content: ''; position: absolute; top: 15%; left: 15%; width: 40%; height: 25%; background: rgba(255,255,255,0.3); border-radius: 50%; filter: blur(4px); }
+        .frame-side-l { width: 140px; height: 15px; transform: rotateY(-90deg) translateZ(12px) translateY(35px) translateX(-70px); background: #d1d1d6; border-radius: 4px; }
+        .frame-side-r { width: 140px; height: 15px; transform: rotateY(90deg) translateZ(248px) translateY(35px) translateX(-70px); background: #d1d1d6; border-radius: 4px; }
+
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none; width: 100%; background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #ffffff; border: 1px solid #d1d1d6; box-shadow: 0 2px 5px rgba(0,0,0,0.2); cursor: pointer; margin-top: -8px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%; height: 4px; cursor: pointer; background: #d1d1d6; border-radius: 2px;
+        }
+
+        /* FAQ Accordion Apple Style */
+        .faq-content { max-height: 0; overflow: hidden; transition: all 0.5s cubic-bezier(0, 1, 0, 1); border-bottom: 1px solid #d1d1d6; }
+        .faq-item { border-top: 1px solid #d1d1d6; }
+        .peer:checked ~ .faq-content { max-height: 500px; padding-bottom: 1.5rem; opacity: 1; }
+        .peer:checked ~ label .icon-rotate { transform: rotate(45deg); } /* La + diventa x */
+
+        /* Tooltip style */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 180px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px 8px;
+            position: absolute;
+            z-index: 10;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -90px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 12px;
+        }
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+        .tooltip .tooltiptext::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #333 transparent transparent transparent;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 top-0 nav-glass transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center h-12">
+                <a href="#" class="font-semibold text-lg tracking-tight">VisionAssist</a>
+
+                <div class="hidden md:flex space-x-8 text-xs font-medium text-gray-600">
+                    <a href="#overview" class="hover:text-apple-blue transition">Panoramica</a>
+                    <a href="#compare" class="hover:text-apple-blue transition">Modelli</a>
+                    <a href="#detailed-compare" class="hover:text-apple-blue transition">Comparazione</a> <!-- Nuovo link -->
+                    <a href="#tech" class="hover:text-apple-blue transition">Tecnologia</a>
+                    <a href="#engineering" class="hover:text-apple-blue transition">Ingegneria</a>
+                    <a href="#connectivity" class="hover:text-apple-blue transition">Connettività</a>
+                    <a href="#services" class="hover:text-apple-blue transition">Servizi</a>
+                    <a href="#accessibility" class="hover:text-apple-blue transition">Accessibilità</a>
+                </div>
+
+                <a href="#compare" class="bg-apple-blue text-white text-xs px-3 py-1 rounded-full hover:bg-apple-blueDark transition duration-300">Acquista</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="overview" class="pt-32 pb-20 text-center px-4 bg-white">
+        <div class="max-w-4xl mx-auto opacity-0 animate-fade-in-up" style="animation-delay: 0.2s;">
+            <p class="text-orange-500 font-semibold mb-2 text-sm tracking-wide uppercase">Nuova Collezione 2025</p>
+            <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-apple-text mb-4">VisionAssist Pro.</h1>
+            <h2 class="text-3xl md:text-5xl font-medium text-gray-500 mb-10 tracking-tight">Il futuro, proprio davanti ai tuoi occhi.</h2>
+
+            <div class="flex justify-center gap-6 mb-16 text-lg">
+                <a href="#compare" class="text-apple-blue hover:underline flex items-center">Acquista <i class="fa-solid fa-chevron-right text-xs ml-2"></i></a>
+                <a href="#tech" class="text-apple-blue hover:underline flex items-center">Scopri di più <i class="fa-solid fa-chevron-right text-xs ml-2"></i></a>
+            </div>
+
+            <!-- 3D Viewer Integration -->
+            <div class="relative w-full max-w-2xl mx-auto h-[400px] flex flex-col items-center justify-center">
+                <div class="scene" id="scene3d">
+                    <div class="cube-container" id="glasses3d">
+                        <div class="glass-frame frame-front">
+                            <div class="lens"></div>
+                            <div class="w-1 h-1 bg-green-500 rounded-full opacity-50"></div> <!-- Led status -->
+                            <div class="lens"></div>
+                        </div>
+                        <div class="glass-frame frame-side-l"></div>
+                        <div class="glass-frame frame-side-r"></div>
+                    </div>
+                </div>
+                <div class="mt-4 w-64 opacity-50 hover:opacity-100 transition">
+                    <input type="range" min="0" max="360" value="0" id="rotateSlider">
+                    <p class="text-[10px] text-gray-400 mt-2 uppercase tracking-widest">Ruota a 360°</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Grid (Bento Style) -->
+    <section id="compare" class="py-24 bg-apple-bg">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-16 text-center">Qual è il VisionAssist giusto per te?</h2>
+
+            <div class="grid md:grid-cols-3 gap-6">
+
+                <!-- LINEA ULTRA (Dark Card) -->
+                <div class="apple-card dark p-8 flex flex-col justify-between h-[600px] relative group">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-500 to-red-600"></div>
+                    <div>
+                        <p class="text-orange-500 font-semibold text-xs mb-2">LINEA I: INDUSTRIAL & EXPERT</p>
+                        <h3 class="text-3xl font-bold mb-2">VisionAssist Ultra</h3>
+                        <p class="text-gray-400 text-sm mb-6">La massima potenza per i professionisti estremi (Include Ultra 1 & Ultra 2).</p>
+                        <div class="text-3xl font-semibold mb-1">Da € 1.999</div>
+                        <div class="flex items-center gap-2 mb-8">
+                            <span class="w-3 h-3 rounded-full bg-gray-700 border border-gray-600"></span>
+                            <span class="w-3 h-3 rounded-full bg-orange-600 border border-gray-600"></span>
+                            <span class="w-3 h-3 rounded-full bg-black border border-gray-600"></span>
+                        </div>
+                    </div>
+
+                    <div class="flex-grow flex items-center justify-center py-4">
+                           <!-- Icona rappresentativa -->
+                           <i class="fa-solid fa-layer-group text-6xl text-gray-700 group-hover:text-white transition duration-500"></i>
+                    </div>
+
+                    <div class="space-y-4">
+                        <ul class="text-sm text-gray-400 space-y-2">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-microchip text-white"></i> AI Locale Predominante</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-sun text-white"></i> Display UltraNit (>3000 nits)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-battery-full text-white"></i> Batteria Si-C Split</li>
+                        </ul>
+                        <button onclick="openConfigModal('Ultra', 1999)" class="w-full bg-white text-black py-3 rounded-full font-medium hover:bg-gray-200 transition">Acquista</button>
+                    </div>
+                </div>
+
+                <!-- LINEA PRO (Light Card) -->
+                <div class="apple-card p-8 flex flex-col justify-between h-[600px] relative">
+                    <div>
+                        <p class="text-apple-blue font-semibold text-xs mb-2">LINEA II: PROFESSIONAL</p>
+                        <h3 class="text-3xl font-bold mb-2">VisionAssist Pro</h3>
+                        <p class="text-gray-500 text-sm mb-6">Equilibrio perfetto tra potenza ed eleganza (Include Pro 1 & Pro 2).</p>
+                        <div class="text-3xl font-semibold mb-1">Da € 999</div>
+                        <div class="flex items-center gap-2 mb-8">
+                            <span class="w-3 h-3 rounded-full bg-gray-800"></span>
+                            <span class="w-3 h-3 rounded-full bg-gray-400"></span>
+                            <span class="w-3 h-3 rounded-full bg-blue-900"></span>
+                        </div>
+                    </div>
+
+                    <div class="flex-grow flex items-center justify-center py-4">
+                        <i class="fa-solid fa-glasses text-6xl text-gray-300"></i>
+                   </div>
+
+                    <div class="space-y-4">
+                        <ul class="text-sm text-gray-600 space-y-2">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-cloud text-apple-text"></i> AI Ibrida (Locale/Cloud)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-eye text-apple-text"></i> Display RGB MicroLED</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-battery-three-quarters text-apple-text"></i> Batteria Si-C Standard</li>
+                        </ul>
+                        <button onclick="openConfigModal('Pro', 999)" class="w-full bg-apple-blue text-white py-3 rounded-full font-medium hover:bg-apple-blueDark transition">Acquista</button>
+                    </div>
+                </div>
+
+                <!-- LINEA VALUE (Light Card) -->
+                <div class="apple-card p-8 flex flex-col justify-between h-[600px] relative">
+                    <div>
+                        <p class="text-green-600 font-semibold text-xs mb-2">LINEA III: ESSENTIAL</p>
+                        <h3 class="text-3xl font-bold mb-2">VisionAssist SE</h3>
+                        <p class="text-gray-500 text-sm mb-6">Tutto l'essenziale. Incredibilmente smart.</p>
+                        <div class="text-3xl font-semibold mb-1">€ 399</div>
+                        <div class="flex items-center gap-2 mb-8">
+                            <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-blue-400"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                            <span class="w-3 h-3 rounded-full bg-gray-200 border"></span>
+                        </div>
+                    </div>
+
+                    <div class="flex-grow flex items-center justify-center py-4">
+                        <i class="fa-solid fa-mobile-screen text-6xl text-gray-300"></i>
+                   </div>
+
+                    <div class="space-y-4">
+                        <ul class="text-sm text-gray-600 space-y-2">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-link text-apple-text"></i> AI Remota (Tethering)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-font text-apple-text"></i> Display Monocromatico</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-battery-half text-apple-text"></i> Batteria Li-ion</li>
+                        </ul>
+                        <button onclick="openConfigModal('Value', 399)" class="w-full bg-apple-blue text-white py-3 rounded-full font-medium hover:bg-apple-blueDark transition">Acquista</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- NUOVA SEZIONE: COMPARAZIONE DETTAGLIATA -->
+    <section id="detailed-compare" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold mb-16 text-center">Comparazione Dettagliata <br><span class="text-gray-500">Scopri le differenze chiave.</span></h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 items-center bg-gray-50 p-6 rounded-2xl border border-gray-200">
+
+                <!-- Select Modello 1 -->
+                <div>
+                    <label for="model-1-select" class="text-sm font-semibold mb-2 block">Modello 1</label>
+                    <select id="model-1-select" onchange="compareModels()" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-apple-blue focus:border-apple-blue transition">
+                        <option value="">Seleziona un modello</option>
+                    </select>
+                </div>
+
+                <!-- Center Button/Info -->
+                <div class="text-center">
+                    <button onclick="compareModels()" class="bg-gray-800 text-white px-5 py-2 rounded-full font-medium hover:bg-gray-700 transition transform active:scale-95" id="compare-button" disabled>
+                        Compara ora
+                    </button>
+                    <div id="compare-error" class="text-red-500 text-xs mt-2 hidden"></div>
+                </div>
+
+                <!-- Select Modello 2 -->
+                <div>
+                    <label for="model-2-select" class="text-sm font-semibold mb-2 block">Modello 2</label>
+                    <select id="model-2-select" onchange="compareModels()" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-apple-blue focus:border-apple-blue transition">
+                        <option value="">Seleziona un modello</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Risultati della Comparazione -->
+            <div id="comparison-results" class="hidden grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Colonna di Riferimento (Modello 1) -->
+                <div class="lg:col-span-1 p-6 apple-card border border-gray-200">
+                    <h3 class="text-2xl font-bold text-apple-text mb-4" id="model-1-title">Modello 1</h3>
+                    <p class="text-lg font-medium text-green-600 mb-6">Differenze Esclusive</p>
+                    <ul class="space-y-3" id="model-1-unique-specs">
+                        <!-- Caratteristiche uniche Modello 1 -->
+                    </ul>
+                </div>
+
+                <!-- Colonna Centrale per l'allineamento (vuota) -->
+                <div class="hidden lg:block lg:col-span-1"></div>
+
+                <!-- Colonna di Riferimento (Modello 2) -->
+                <div class="lg:col-span-1 p-6 apple-card border border-gray-200">
+                    <h3 class="text-2xl font-bold text-apple-text mb-4" id="model-2-title">Modello 2</h3>
+                    <p class="text-lg font-medium text-green-600 mb-6">Differenze Esclusive</p>
+                    <ul class="space-y-3" id="model-2-unique-specs">
+                         <!-- Caratteristiche uniche Modello 2 -->
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- FINE SEZIONE: COMPARAZIONE DETTAGLIATA -->
+
+
+    <!-- Sezione: Ingegneria di Precisione -->
+    <section id="engineering" class="py-24 bg-apple-bg">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold mb-16 text-center">Ingegneria di Precisione. <br><span class="text-gray-500">Dettagli che fanno la differenza.</span></h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Caratteristica 1: Batteria Si-C Split (Focus Ultra) -->
+                <div class="apple-card p-8 min-h-[300px] flex flex-col justify-start relative group hover:shadow-xl">
+                    <i class="fa-solid fa-bolt text-4xl text-yellow-500 mb-4 transition group-hover:scale-110"></i>
+                    <h3 class="text-2xl font-bold mb-2">Batteria Silicon-Carbon Split</h3>
+                    <p class="text-sm text-gray-500 mb-4">Solo sul modello Ultra. Modularità e prestazioni estreme in un formato ultraleggero.</p>
+                    <ul class="text-xs text-gray-600 space-y-1 mt-auto">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-microchip text-gray-500"></i> Densità energetica +40%.</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left text-gray-500"></i> Ricarica 0-80% in 15 minuti.</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-temperature-three-quarters text-gray-500"></i> Gestione termica attiva.</li>
+                    </ul>
+                </div>
+
+                <!-- Caratteristica 2: Scocca in Titanio (Focus Ultra/Pro) -->
+                <div class="apple-card p-8 min-h-[300px] flex flex-col justify-start relative group hover:shadow-xl">
+                    <i class="fa-solid fa-box text-4xl text-slate-600 mb-4 transition group-hover:scale-110"></i>
+                    <h3 class="text-2xl font-bold mb-2">Telaio in Titanio Grado 5</h3>
+                    <p class="text-sm text-gray-500 mb-4">Resistenza superiore e leggerezza (Ultra e Pro). Finitura satinata anti-impronta.</p>
+                    <ul class="text-xs text-gray-600 space-y-1 mt-auto">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-weight-scale text-gray-500"></i> 18% più leggero dell'alluminio.</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-person-digging text-gray-500"></i> Resistenza a polvere e urti (IP68).</li>
+                    </ul>
+                </div>
+
+                <!-- Caratteristica 3: Lenti Olografiche (Tutti i modelli) -->
+                <div class="apple-card p-8 min-h-[300px] flex flex-col justify-start relative group hover:shadow-xl">
+                    <i class="fa-solid fa-glasses text-4xl text-indigo-500 mb-4 transition group-hover:scale-110"></i>
+                    <h3 class="text-2xl font-bold mb-2">Lenti a Onda Olografica</h3>
+                    <p class="text-sm text-gray-500 mb-4">Massimo campo visivo senza distorsioni. Integrazione invisibile del display.</p>
+                    <ul class="text-xs text-gray-600 space-y-1 mt-auto">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-magnifying-glass-chart text-gray-500"></i> 92% di trasparenza ottica.</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-arrows-to-eye text-gray-500"></i> 64° Field of View (FoV).</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-solar-panel text-gray-500"></i> Filtro UV-C integrato.</li>
+                    </ul>
+                </div>
+
+                <!-- Caratteristica 4: Sensori Termici (Focus Ultra) -->
+                <div class="apple-card p-8 min-h-[300px] flex flex-col justify-start relative group hover:shadow-xl">
+                    <i class="fa-solid fa-temperature-half text-4xl text-red-500 mb-4 transition group-hover:scale-110"></i>
+                    <h3 class="text-2xl font-bold mb-2">Sensore Termico FLIR</h3>
+                    <p class="text-sm text-gray-500 mb-4">Esclusiva Ultra. Rilevamento avanzato della temperatura e visione notturna passiva.</p>
+                    <ul class="text-xs text-gray-600 space-y-1 mt-auto">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-temperature-arrow-up text-gray-500"></i> Rilevamento di precisione ±0.5°C.</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-exclamation text-gray-500"></i> Allerta calore eccessivo.</li>
+                    </ul>
+                </div>
+
+                <!-- Caratteristica 5: Eye-Tracking Avanzato (Focus Ultra/Pro) -->
+                <div class="apple-card p-8 min-h-[300px] flex flex-col justify-start relative group hover:shadow-xl">
+                    <i class="fa-solid fa-eye-low-vision text-4xl text-green-500 mb-4 transition group-hover:scale-110"></i>
+                    <h3 class="text-2xl font-bold mb-2">Eye-Tracking a 120Hz</h3>
+                    <p class="text-sm text-gray-500 mb-4">Interazione senza mani e rendering foveated per massimizzare la durata della batteria.</p>
+                    <ul class="text-xs text-gray-600 space-y-1 mt-auto">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-dot text-gray-500"></i> Calibrazione automatica in 5 secondi.</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-hand-pointer text-gray-500"></i> Selezione con lo sguardo.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Fine Sezione Ingegneria -->
+
+    <!-- Technology / Feature Section -->
+    <section id="tech" class="py-24 bg-black text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold mb-20 text-center">Tecnologia. <br><span class="text-gray-500">Bella fuori, bestiale dentro.</span></h2>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-gray-900 rounded-3xl p-10 h-96 flex flex-col justify-between hover:bg-gray-800 transition duration-500">
+                    <div>
+                        <i class="fa-solid fa-brain text-4xl text-purple-500 mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Neural Engine.</h3>
+                        <p class="text-gray-400">Il chip proprietario elabora miliardi di operazioni al secondo direttamente sulle lenti.</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-5xl font-bold text-white">8</span><span class="text-xl text-gray-500"> TOPS</span>
+                    </div>
+                </div>
+
+                <div class="bg-gray-900 rounded-3xl p-10 h-96 flex flex-col justify-between hover:bg-gray-800 transition duration-500">
+                    <div>
+                        <i class="fa-solid fa-eye text-4xl text-green-500 mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">MicroLED RGB.</h3>
+                        <p class="text-gray-400">Pixel così piccoli che scompaiono, lasciando solo pura informazione olografica.</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-5xl font-bold text-white">3500</span><span class="text-xl text-gray-500"> nits</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seamless Connectivity Section -->
+    <section id="connectivity" class="py-24 bg-black text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold mb-16 text-center">Connettività. <br><span class="text-gray-500">Un mondo di informazioni, in un istante.</span></h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1: 5G/Wi-Fi 7 -->
+                <div class="bg-gray-900 rounded-3xl p-8 hover:bg-gray-800 transition duration-500 apple-card dark min-h-[300px] flex flex-col justify-between">
+                    <i class="fa-solid fa-signal text-3xl text-blue-500 mb-4"></i>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-2">5G Ultra e Wi-Fi 7</h3>
+                        <p class="text-gray-400 text-sm">Trasferimento dati a velocità incredibile. Aggiornamenti in tempo reale e bassa latenza per l'AR immersiva.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Spatial Audio / Mic Array -->
+                <div class="bg-gray-900 rounded-3xl p-8 hover:bg-gray-800 transition duration-500 apple-card dark min-h-[300px] flex flex-col justify-between">
+                    <i class="fa-solid fa-headset text-3xl text-pink-500 mb-4"></i>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-2">Audio Spaziale Pro</h3>
+                        <p class="text-gray-400 text-sm">Suono direzionale con rilevamento della fonte. Array di 6 microfoni per chiamate cristalline e isolamento del rumore.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: UWB/GPS/LiDAR -->
+                <div class="bg-gray-900 rounded-3xl p-8 hover:bg-gray-800 transition duration-500 apple-card dark min-h-[300px] flex flex-col justify-between">
+                    <i class="fa-solid fa-location-dot text-3xl text-red-500 mb-4"></i>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-2">Mappatura Ultracampus</h3>
+                        <p class="text-gray-400 text-sm">UWB, GPS e LiDAR V2 combinati per un posizionamento spaziale con precisione millimetrica in ogni ambiente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End Connectivity Section -->
+
+    <!-- Servizi Aumentati -->
+    <section id="services" class="py-24 bg-apple-bg">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold mb-16 text-center">Servizi Aumentati. <br><span class="text-gray-500">I vantaggi esclusivi di ogni modello.</span></h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Servizio 1: Assistenza Remota AR (Focus Ultra) -->
+                <div class="apple-card p-8 min-h-[300px] flex flex-col justify-start relative">
+                    <div class="w-10 h-1 bg-orange-500 absolute top-0 left-0 rounded-b"></div>
+                    <i class="fa-solid fa-headset text-4xl text-orange-500 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">Assistenza Tecnica AR</h3>
+                    <p class="text-sm text-gray-500 mb-4">Supporto da remoto in tempo reale, ideale per l'industria (solo Ultra e Pro).</p>
+                    <ul class="text-xs text-gray-600 space-y-1 mt-auto">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> **Ultra:** 24/7 con tracciamento visivo.</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> **Pro:** Orario commerciale con video.</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-xmark text-red-500"></i> **SE:** Non disponibile.</li>
+                    </ul>
+                </div>
+
+                <!-- Servizio 2: Traduzione Simultanea (Focus Pro/Ultra) -->
+                <div class="apple-card p-8 min-h-[300px] flex flex-col justify-start relative">
+                    <div class="w-10 h-1 bg-apple-blue absolute top-0 left-0 rounded-b"></div>
+                    <i class="fa-solid fa-language text-4xl text-apple-blue mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">Traduzione Live</h3>
+                    <p class="text-sm text-gray-500 mb-4">Traduci conversazioni e testi ambientali istantaneamente.</p>
+                    <ul class="text-xs text-gray-600 space-y-1 mt-auto">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> **Ultra/Pro:** 120 lingue, output audio e testo.</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> **SE:** Solo traduzione testuale (20 lingue).</li>
+                    </ul>
+                </div>
+
+                <!-- Servizio 3: Navigazione Proattiva (Focus Ultra/Pro) -->
+                <div class="apple-card p-8 min-h-[300px] flex flex-col justify-start relative">
+                    <div class="w-10 h-1 bg-green-600 absolute top-0 left-0 rounded-b"></div>
+                    <i class="fa-solid fa-route text-4xl text-green-600 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">Navigazione AR Proattiva</h3>
+                    <p class="text-sm text-gray-500 mb-4">Indicazioni stradali sovrapposte al mondo reale, con allerta ostacoli.</p>
+                    <ul class="text-xs text-gray-600 space-y-1 mt-auto">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> **Ultra/Pro:** Mappatura 3D e navigazione pedonale in tempo reale.</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> **SE:** Solo frecce e distanza base (richiede smartphone).</li>
+                    </ul>
+                </div>
+
+                <!-- Servizio 4: Protezione Dati (Tutti i Modelli) -->
+                <div class="apple-card p-8 min-h-[300px] flex flex-col justify-start relative">
+                    <div class="w-10 h-1 bg-purple-500 absolute top-0 left-0 rounded-b"></div>
+                    <i class="fa-solid fa-fingerprint text-4xl text-purple-500 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">Sicurezza e Privacy</h3>
+                    <p class="text-sm text-gray-500 mb-4">Crittografia avanzata e autenticazione biometrica.</p>
+                    <ul class="text-xs text-gray-600 space-y-1 mt-auto">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-lock text-gray-500"></i> Crittografia end-to-end.</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-lock text-gray-500"></i> Blocco occhi (IrisID).</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-lock text-gray-500"></i> **Ultra:** Modalità "Dati Zero Cloud".</li>
+                    </ul>
+                </div>
+
+                <!-- Servizio 5: Monitoraggio Salute (Focus Pro) -->
+                <div class="apple-card p-8 min-h-[300px] flex flex-col justify-start relative">
+                    <div class="w-10 h-1 bg-red-500 absolute top-0 left-0 rounded-b"></div>
+                    <i class="fa-solid fa-heart-pulse text-4xl text-red-500 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">Health Metrics</h3>
+                    <p class="text-sm text-gray-500 mb-4">Monitoraggio attivo della salute visiva e fisica (Ultra e Pro).</p>
+                    <ul class="text-xs text-gray-600 space-y-1 mt-auto">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> Monitoraggio della postura.</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> Analisi della fatica oculare.</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-xmark text-red-500"></i> **SE:** Solo conteggio passi base.</li>
+                    </ul>
+                </div>
+
+                <!-- Servizio 6: Accesso API Pro (Focus Ultra/Pro) -->
+                <div class="apple-card p-8 min-h-[300px] flex flex-col justify-start relative">
+                    <div class="w-10 h-1 bg-yellow-500 absolute top-0 left-0 rounded-b"></div>
+                    <i class="fa-solid fa-code text-4xl text-yellow-500 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">VisionOS SDK Pro</h3>
+                    <p class="text-sm text-gray-500 mb-4">Accesso completo alle API per lo sviluppo di app personalizzate.</p>
+                    <ul class="text-xs text-gray-600 space-y-1 mt-auto">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> **Ultra/Pro:** Accesso a sensori e AI Engine completi.</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-xmark text-red-500"></i> **SE:** SDK limitato per funzioni base.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- Fine Sezione Servizi -->
+
+    <!-- NUOVA SEZIONE Accessibilità -->
+    <section id="accessibility" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 text-center">Progettato per tutti.</h2>
+            <p class="text-gray-500 text-lg mb-16 text-center max-w-4xl mx-auto">
+                VisionAssist è nato per abbattere le barriere, integrando funzionalità avanzate di AI che si adattano alle esigenze individuali per garantire un'esperienza equa e completa.
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <!-- Colonna 1: Supporto per la Vista -->
+                <div class="p-6 bg-blue-50 rounded-2xl border border-blue-200">
+                    <div class="w-12 h-12 rounded-full bg-blue-200 flex items-center justify-center text-apple-blue mb-4"><i class="fa-solid fa-low-vision text-xl"></i></div>
+                    <h3 class="text-2xl font-bold mb-4">Accessibilità Visiva</h3>
+                    <div class="space-y-4">
+                        <div class="flex gap-4">
+                            <div>
+                                <h4 class="font-semibold text-apple-text">Descrizione AI della Scena</h4>
+                                <p class="text-sm text-gray-600">L'AI descrive in tempo reale l'ambiente circostante, identificando persone, oggetti e potenziali pericoli (es. buche o scale).</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div>
+                                <h4 class="font-semibold text-apple-text">Filtri Cromatici per Daltonismo</h4>
+                                <p class="text-sm text-gray-600">VisionOS applica filtri di correzione in tempo reale ai colori percepiti, migliorando la differenziazione per vari tipi di daltonismo.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div>
+                                <h4 class="font-semibold text-apple-text">Zoom Olografico Personalizzato</h4>
+                                <p class="text-sm text-gray-600">Ingrandisci testo o dettagli lontani tramite comando vocale o gesto, mantenendo la chiarezza dell'immagine grazie al display MicroLED.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonna 2: Supporto per l'Udito -->
+                <div class="p-6 bg-purple-50 rounded-2xl border border-purple-200">
+                    <div class="w-12 h-12 rounded-full bg-purple-200 flex items-center justify-center text-purple-600 mb-4"><i class="fa-solid fa-ear-deaf text-xl"></i></div>
+                    <h3 class="text-2xl font-bold mb-4">Accessibilità Auditiva</h3>
+                    <div class="space-y-4">
+                        <div class="flex gap-4">
+                            <div>
+                                <h4 class="font-semibold text-apple-text">Live Captions Olografici</h4>
+                                <p class="text-sm text-gray-600">Sottotitoli delle conversazioni e dei suoni ambientali proiettati direttamente nel campo visivo, personalizzabili per dimensione e colore.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div>
+                                <h4 class="font-semibold text-apple-text">Trascrizione Ambientale</h4>
+                                <p class="text-sm text-gray-600">Trascrive suoni importanti (allarme, sirena, campanello) con un'icona visiva e, sui modelli Pro/Ultra, un feedback aptico direzionale.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div>
+                                <h4 class="font-semibold text-apple-text">Compatibilità con Apparecchi</h4>
+                                <p class="text-sm text-gray-600">Connessione Bluetooth a bassa latenza con protesi acustiche e impianti cocleari certificati, per un audio spaziale integrato.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonna 3: Supporto per la Mobilità -->
+                <div class="p-6 bg-green-50 rounded-2xl border border-green-200">
+                    <div class="w-12 h-12 rounded-full bg-green-200 flex items-center justify-center text-green-600 mb-4"><i class="fa-solid fa-wheelchair text-xl"></i></div>
+                    <h3 class="text-2xl font-bold mb-4">Accessibilità Motoria</h3>
+                    <div class="space-y-4">
+                        <div class="flex gap-4">
+                            <div>
+                                <h4 class="font-semibold text-apple-text">Controllo Oculare Totale</h4>
+                                <p class="text-sm text-gray-600">L'Eye-Tracking a 120Hz permette di navigare nell'interfaccia, selezionare elementi e confermare azioni solo con lo sguardo.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div>
+                                <h4 class="font-semibold text-apple-text">Comandi Vocali Avanzati</h4>
+                                <p class="text-sm text-gray-600">Gestione completa di tutte le app e le funzioni del sistema operativo tramite comandi vocali, con possibilità di macro personalizzate.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div>
+                                <h4 class="font-semibold text-apple-text">Assistenza al Gesto (LiDAR)</h4>
+                                <p class="text-sm text-gray-600">Il sensore LiDAR monitora i gesti (anche minimi) e li trasforma in input, personalizzando la sensibilità per gli utenti con mobilità limitata.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- Fine NUOVA SEZIONE Accessibilità -->
+
+    <!-- FAQ -->
+    <section class="py-24 bg-apple-bg">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-12">Domande frequenti</h2>
+            <div id="faq-container"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-apple-bg border-t border-gray-300 py-10 text-xs text-gray-500">
+        <div class="max-w-7xl mx-auto px-6">
+            <p class="mb-4">1. La durata della batteria varia in base all'uso e alla configurazione.</p>
+            <div class="border-t border-gray-300 my-4"></div>
+            <div class="flex justify-between flex-col md:flex-row gap-4">
+                <p>Copyright © 2025 VisionAssist Inc. Tutti i diritti riservati.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:underline">Privacy</a>
+                    <a href="#" class="hover:underline">Termini</a>
+                    <a href="#" class="hover:underline">Vendite e Rimborsi</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALE CONFIGURATORE (Apple Style) -->
+    <div id="config-modal" class="fixed inset-0 z-[100] hidden items-end md:items-center justify-center bg-black/30 backdrop-blur-sm transition-opacity opacity-0">
+        <div class="bg-white w-full md:max-w-5xl md:h-[80vh] h-[90vh] md:rounded-3xl rounded-t-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row relative transform transition-transform translate-y-full md:translate-y-10 duration-500 ease-out" id="modal-panel">
+
+            <!-- Close Button -->
+            <button onclick="closeConfigModal()" class="absolute top-4 right-4 z-50 w-8 h-8 rounded-full bg-gray-200 text-gray-500 hover:bg-gray-300 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Left: Image Preview -->
+            <div class="w-full md:w-2/3 bg-gray-50 flex items-center justify-center relative p-10">
+                <div class="text-center transition-all duration-500" id="preview-container">
+                    <!-- Simulazione immagine prodotto dinamica -->
+                    <div id="product-visual" class="w-64 h-32 md:w-96 md:h-48 rounded-2xl border border-gray-200 shadow-xl mx-auto mb-6 flex items-center justify-center text-4xl text-gray-300 bg-white relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-transparent to-white/50 z-10"></div>
+                        <i class="fa-solid fa-glasses"></i>
+                    </div>
+                    <p class="text-xs font-semibold tracking-widest text-gray-400 uppercase">VisionAssist 2025</p>
+                </div>
+            </div>
+
+            <!-- Right: Configurator -->
+            <div class="w-full md:w-1/3 bg-white p-8 md:p-10 flex flex-col overflow-y-auto">
+                <div class="mb-auto">
+                    <span class="text-orange-600 text-xs font-semibold mb-1 block" id="modal-tag">NUOVO</span>
+                    <h2 class="text-3xl font-bold mb-2" id="modal-title">VisionAssist Pro</h2>
+                    <p class="text-gray-500 text-sm mb-8" id="modal-desc">Perfetto per il lavoro e il tempo libero.</p>
+
+                    <!-- SELEZIONE MODELLO (Aggiunto) -->
+                    <div class="mb-8" id="model-selector-container">
+                        <label class="text-sm font-semibold mb-3 block">Modello. <span class="text-gray-500 font-normal" id="selected-model-name"></span></label>
+                        <div class="space-y-3" id="model-selector">
+                            <!-- JS Injected Model Buttons -->
+                        </div>
+                    </div>
+
+                    <!-- Color Picker -->
+                    <div class="mb-8">
+                        <label class="text-sm font-semibold mb-3 block">Finitura. <span class="text-gray-500 font-normal" id="selected-color-name">Argento</span></label>
+                        <div class="flex gap-3" id="color-palette">
+                            <!-- JS Injected -->
+                        </div>
+                    </div>
+
+                    <!-- Specs Summary (Aggiornato dinamicamente) -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-xl">
+                        <ul class="text-sm space-y-2 text-gray-600" id="model-specs">
+                            <!-- JS Injected Specs -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Footer Price & Buy -->
+                <div class="border-t border-gray-100 pt-6 mt-6 bg-white sticky bottom-0">
+                    <div class="flex justify-between items-end mb-4">
+                        <span class="text-sm text-gray-500">Totale</span>
+                        <span class="text-2xl font-bold" id="modal-price">€ 999</span>
+                    </div>
+                    <button class="w-full bg-apple-blue text-white py-4 rounded-xl font-medium hover:bg-apple-blueDark transition transform active:scale-95">
+                        Aggiungi alla borsa
+                    </button>
+                    <div class="text-center mt-3 text-xs text-gray-400">
+                        <i class="fa-solid fa-truck-fast mr-1"></i> Spedizione gratuita
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 3D Logic ---
+        const glasses3d = document.getElementById('glasses3d');
+        const rotateSlider = document.getElementById('rotateSlider');
+        rotateSlider.addEventListener('input', (e) => {
+            glasses3d.style.transform = `rotateY(${e.target.value}deg)`;
+        });
+
+        // --- Data (Aggiornato con i sub-modelli dalla roadmap) ---
+        const productsData = {
+            'Ultra': {
+                lineName: 'VisionAssist Ultra Line',
+                tag: 'INDUSTRIAL',
+                models: {
+                    'Ultra 1': {
+                        name: 'Ultra 1',
+                        key: 'Ultra 1', // Chiave univoca per la comparazione
+                        basePrice: 1999,
+                        desc: 'Potenza e resistenza per ambienti di lavoro intensivi. Ideale per la realtà aumentata industriale.',
+                        specs: ['SoC: AR2 Gen 1 (6 TOPS)', 'RAM: 8 GB', 'Camera: 16MP', 'Sensori: LiDAR V2 & Termico FLIR', 'Energia: Si-C Split 4 Moduli (fino a 18h)', 'Display: UltraNit (3000 nits)', 'Telaio in Titanio Grado 5', 'Eye-Tracking a 120Hz'],
+                        colors: [
+                            { name: 'Grafite', hex: '#343434', ring: 'ring-gray-600' },
+                            { name: 'Arancio Sicurezza', hex: '#ea580c', ring: 'ring-orange-500' },
+                            { name: 'Titanio Naturale', hex: '#a1a1aa', ring: 'ring-gray-400' }
+                        ]
+                    },
+                    'Ultra 2': {
+                        name: 'Ultra 2 (Cognitive)',
+                        key: 'Ultra 2', // Chiave univoca per la comparazione
+                        basePrice: 2499,
+                        desc: 'L\'assistente cognitivo definitivo. Ottimizzato per l\'AI locale e la memoria sociale.',
+                        specs: ['SoC: AR2 Gen 2 Lite (8 TOPS)', 'RAM: 12 GB (LLM Locali)', 'Camera: 16MP HDR', 'Sensori: Depth Stereo & Eye-Tracking Emozioni', 'Energia: Si-C Split 4 Moduli (fino a 24h)', 'Display: UltraNit (3500 nits)', 'Telaio in Titanio Grado 5', 'Eye-Tracking a 120Hz', 'OCR Istantaneo v2'],
+                        colors: [
+                            { name: 'Nero Opaco', hex: '#000000', ring: 'ring-gray-800' },
+                            { name: 'Titanio Naturale', hex: '#a1a1aa', ring: 'ring-gray-400' }
+                        ]
+                    }
+                }
+            },
+            'Pro': {
+                lineName: 'VisionAssist Pro Line',
+                tag: 'BEST SELLER',
+                models: {
+                    'Pro 1': {
+                        name: 'Pro 1',
+                        key: 'Pro 1', // Chiave univoca per la comparazione
+                        basePrice: 999,
+                        desc: 'Il bilanciamento perfetto tra potenza e portabilità per l\'uso professionale quotidiano.',
+                        specs: ['SoC: AR2 Lite (4 TOPS)', 'RAM: 6 GB', 'Camera: 12MP', 'Sensori: LiDAR & Eye-Tracking Std', 'Energia: Si-C Standard (fino a 12h)', 'Display: MicroLED RGB', 'Telaio in Titanio Grado 5', 'Eye-Tracking a 120Hz'],
+                        colors: [
+                            { name: 'Argento', hex: '#e5e7eb', ring: 'ring-gray-300' },
+                            { name: 'Mezzanotte', hex: '#1e293b', ring: 'ring-blue-900' },
+                            { name: 'Bronzo', hex: '#78350f', ring: 'ring-amber-900' }
+                        ]
+                    },
+                    'Pro 2': {
+                        name: 'Pro 2 (Premium)',
+                        key: 'Pro 2', // Chiave univoca per la comparazione
+                        basePrice: 1399,
+                        desc: 'Potenza aumentata e materiali premium per i professionisti esigenti.',
+                        specs: ['SoC: AR2 Gen 1 (6 TOPS)', 'RAM: 8 GB', 'Camera: 16MP', 'Sensori: LiDAR V2 & Eye-Tracking 120Hz', 'Energia: Si-C Standard (fino a 14h)', 'Display: MicroLED RGB UltraBright', 'Telaio in Titanio Grado 5', 'Eye-Tracking a 120Hz', 'Audio Spaziale Pro'],
+                        colors: [
+                            { name: 'Argento', hex: '#e5e7eb', ring: 'ring-gray-300' },
+                            { name: 'Grafite', hex: '#343434', ring: 'ring-gray-600' }
+                        ]
+                    }
+                }
+            },
+            'Value': {
+                lineName: 'VisionAssist SE Line',
+                tag: 'ENTRY LEVEL',
+                models: {
+                    'SE': {
+                        name: 'SE (Essential)',
+                        key: 'SE', // Chiave univoca per la comparazione
+                        basePrice: 399,
+                        desc: 'L\'esperienza AR essenziale per tutti. Sfrutta l\'AI del tuo smartphone (Tethering).',
+                        specs: ['SoC: Base', 'RAM: 2 GB', 'Camera: 8MP', 'Sensori: Prossimità', 'Energia: Li-ion (fino a 6h)', 'Display: Monocromatico'],
+                        colors: [
+                            { name: 'Galassia', hex: '#f3f4f6', ring: 'ring-gray-200' },
+                            { name: 'Verde', hex: '#86efac', ring: 'ring-green-300' },
+                            { name: 'Blu', hex: '#93c5fd', ring: 'ring-blue-300' },
+                            { name: 'Giallo', hex: '#fde047', ring: 'ring-yellow-300' }
+                        ]
+                    }
+                }
+            }
+        };
+
+        const modal = document.getElementById('config-modal');
+        const modalPanel = document.getElementById('modal-panel');
+        const productVisual = document.getElementById('product-visual');
+        const modelSelectorContainer = document.getElementById('model-selector-container');
+        const modelSelector = document.getElementById('model-selector');
+
+        // Variabili globali per lo stato del configuratore
+        let currentLineKey = '';
+        let currentModelKey = '';
+
+        function updateModalContent(modelData, modelKey) {
+            // 1. Update Price
+            document.getElementById('modal-price').innerText = '€ ' + modelData.basePrice.toLocaleString('it-IT');
+
+            // 2. Update Description/Selected Name
+            document.getElementById('modal-desc').innerText = modelData.desc;
+            document.getElementById('selected-model-name').innerText = modelKey;
+
+            // 3. Update Specs
+            document.getElementById('model-specs').innerHTML = modelData.specs.map(s => `<li><i class="fa-solid fa-dot-circle text-xs mr-2 text-apple-blue"></i> ${s}</li>`).join('');
+
+            // 4. Update Colors (Keep current selection or default to first)
+            const palette = document.getElementById('color-palette');
+            palette.innerHTML = '';
+
+            modelData.colors.forEach((col, index) => {
+                const btn = document.createElement('button');
+                btn.className = `w-8 h-8 rounded-full border border-gray-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 ${col.ring}`;
+                btn.style.backgroundColor = col.hex;
+
+                btn.onclick = () => {
+                    document.getElementById('selected-color-name').innerText = col.name;
+                    productVisual.style.backgroundColor = col.hex;
+                    // Reset styling on all buttons
+                    Array.from(palette.children).forEach(b => b.classList.remove('ring-2', 'ring-offset-2'));
+                    // Add styling to clicked
+                    btn.classList.add('ring-2', 'ring-offset-2');
+                };
+
+                // Select first by default
+                if(index === 0) btn.click();
+                palette.appendChild(btn);
+            });
+        }
+
+        function openConfigModal(lineKey) {
+            currentLineKey = lineKey;
+            const lineData = productsData[lineKey];
+            const modelKeys = Object.keys(lineData.models);
+
+            // Populate Main Titles/Tags
+            document.getElementById('modal-title').innerText = lineData.lineName;
+            document.getElementById('modal-tag').innerText = lineData.tag;
+
+            // Handle Model Selector Visibility
+            if (modelKeys.length > 1) {
+                modelSelectorContainer.classList.remove('hidden');
+            } else {
+                modelSelectorContainer.classList.add('hidden');
+            }
+
+            // Populate Model Selector Buttons
+            modelSelector.innerHTML = '';
+            modelKeys.forEach((key) => {
+                const model = lineData.models[key];
+                const modelButton = document.createElement('button');
+
+                modelButton.className = 'w-full text-left p-3 rounded-xl border border-gray-200 transition duration-200 hover:border-apple-blue focus:ring-2 focus:ring-apple-blue focus:ring-offset-2 model-select-btn';
+                modelButton.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="font-semibold text-sm">${key}</span>
+                        <span class="font-bold text-lg text-apple-text">€${model.basePrice.toLocaleString('it-IT')}</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">${model.desc.split('.')[0]}.</p>
+                `;
+
+                modelButton.onclick = () => {
+                    // Remove active style from all buttons
+                    Array.from(modelSelector.children).forEach(btn => {
+                        btn.classList.remove('bg-apple-blue/10', 'border-apple-blue');
+                        btn.classList.add('bg-white', 'border-gray-200');
+                    });
+
+                    // Add active style to clicked button
+                    modelButton.classList.add('bg-apple-blue/10', 'border-apple-blue');
+                    modelButton.classList.remove('bg-white', 'border-gray-200');
+
+                    // Update contents
+                    currentModelKey = key;
+                    updateModalContent(model, key);
+                };
+
+                modelSelector.appendChild(modelButton);
+            });
+
+            // Select the first model by default and trigger its content update
+            if (modelKeys.length > 0) {
+                const defaultKey = modelKeys[0];
+                currentModelKey = defaultKey;
+
+                // Manually trigger the selection style and content update for the first button
+                const firstButton = modelSelector.children[0];
+                firstButton.classList.add('bg-apple-blue/10', 'border-apple-blue');
+                firstButton.classList.remove('bg-white', 'border-gray-200');
+                updateModalContent(lineData.models[defaultKey], defaultKey);
+            }
+
+
+            // Show Modal
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalPanel.classList.remove('translate-y-full', 'md:translate-y-10');
+            }, 10);
+        }
+
+        function closeConfigModal() {
+            modalPanel.classList.add('translate-y-full', 'md:translate-y-10');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 500);
+        }
+
+        // --- Comparazione Dettagliata Logic ---
+
+        // Funzione per ottenere tutti i modelli in un array piatto
+        function getAllModels() {
+            const allModels = {};
+            for (const lineKey in productsData) {
+                const models = productsData[lineKey].models;
+                for (const modelKey in models) {
+                    allModels[modelKey] = models[modelKey];
+                }
+            }
+            return allModels;
+        }
+
+        const allModels = getAllModels();
+
+        // Popola i selettori all'inizio
+        document.addEventListener('DOMContentLoaded', () => {
+            const select1 = document.getElementById('model-1-select');
+            const select2 = document.getElementById('model-2-select');
+
+            for (const key in allModels) {
+                const option1 = document.createElement('option');
+                option1.value = key;
+                option1.textContent = key;
+                select1.appendChild(option1);
+
+                const option2 = document.createElement('option');
+                option2.value = key;
+                option2.textContent = key;
+                select2.appendChild(option2);
+            }
+        });
+
+        // Funzione per trovare gli elementi unici tra due array di stringhe
+        function getUniqueSpecs(specsA, specsB) {
+            const setB = new Set(specsB);
+            return specsA.filter(spec => !setB.has(spec));
+        }
+
+        function compareModels() {
+            const select1 = document.getElementById('model-1-select');
+            const select2 = document.getElementById('model-2-select');
+            const model1Key = select1.value;
+            const model2Key = select2.value;
+            const resultsContainer = document.getElementById('comparison-results');
+            const errorDiv = document.getElementById('compare-error');
+            const compareButton = document.getElementById('compare-button');
+
+            // 1. Validazione Iniziale: Entrambi selezionati?
+            if (!model1Key || !model2Key) {
+                resultsContainer.classList.add('hidden');
+                errorDiv.classList.add('hidden');
+                compareButton.disabled = true;
+                return;
+            }
+
+            compareButton.disabled = false;
+
+            // 2. Validazione Errore: Modelli uguali?
+            if (model1Key === model2Key) {
+                errorDiv.classList.remove('hidden');
+                errorDiv.textContent = 'Errore: Seleziona due modelli diversi per la comparazione.';
+                resultsContainer.classList.add('hidden');
+                return;
+            }
+
+            errorDiv.classList.add('hidden'); // Nascondi errore se tutto ok
+
+            // 3. Recupera i dati
+            const model1 = allModels[model1Key];
+            const model2 = allModels[model2Key];
+
+            // 4. Calcola le specifiche uniche
+            const uniqueToModel1 = getUniqueSpecs(model1.specs, model2.specs);
+            const uniqueToModel2 = getUniqueSpecs(model2.specs, model1.specs);
+
+            // 5. Aggiorna i titoli
+            document.getElementById('model-1-title').textContent = model1.name;
+            document.getElementById('model-2-title').textContent = model2.name;
+
+            // 6. Funzione per popolare la lista
+            function populateList(elementId, specs) {
+                const list = document.getElementById(elementId);
+                list.innerHTML = '';
+                if (specs.length === 0) {
+                    list.innerHTML = `<li class="text-gray-500 italic">Nessuna differenza esclusiva significativa trovata.</li>`;
+                } else {
+                    list.innerHTML = specs.map(spec => `
+                        <li class="flex items-start text-sm font-medium text-apple-text">
+                            <i class="fa-solid fa-check-circle text-green-500 mt-1 mr-3 flex-shrink-0"></i>
+                            <span class="tooltip">${spec}
+                                <span class="tooltiptext">Questa caratteristica è presente su ${model1Key === elementId ? model1Key : model2Key} ma non su ${model1Key === elementId ? model2Key : model1Key}.</span>
+                            </span>
+                        </li>
+                    `).join('');
+                }
+            }
+
+            populateList('model-1-unique-specs', uniqueToModel1);
+            populateList('model-2-unique-specs', uniqueToModel2);
+
+            // 7. Mostra i risultati
+            resultsContainer.classList.remove('hidden');
+        }
+
+        // --- FAQ Logic ---
+        const faqData = [
+            { q: "Qual è la differenza tra Ultra e Pro?", a: "Ultra è progettato per uso industriale con calcolo AI locale al 100% e scocca rinforzata. Pro è per uso misto ufficio/lifestyle e si appoggia parzialmente al cloud." },
+            { q: "Posso pagare a rate?", a: "Sì, offriamo finanziamenti a Tasso Zero in 24 mesi per tutti i modelli Pro e Ultra." },
+            { q: "VisionAssist supporta lenti graduate?", a: "Assolutamente. Gli inserti ottici ZEISS si agganciano magneticamente all'interno di tutti i modelli." },
+            { q: "Come si ricarica VisionAssist?", a: "VisionAssist si ricarica in modo comodo e sicuro tramite induzione magnetica, in modo simile agli orologi smart." }
+        ];
+
+        document.getElementById('faq-container').innerHTML = faqData.map((item, idx) => `
+            <div class="faq-item">
+                <input type="checkbox" id="faq-${idx}" class="peer hidden">
+                <label for="faq-${idx}" class="flex justify-between items-center py-5 cursor-pointer hover:text-apple-blue transition">
+                    <span class="font-medium text-lg">${item.q}</span>
+                    <i class="fa-solid fa-plus text-gray-400 transition-transform duration-300 icon-rotate"></i>
+                </label>
+                <div class="faq-content text-gray-500 leading-relaxed">
+                    <p class="pb-5">${item.a}</p>
+                </div>
+            </div>
+        `).join('');
+
+        // Close on Esc
+        document.addEventListener('keydown', (e) => {
+            if(e.key === "Escape") closeConfigModal();
+        });
+    </script>
+</body>
+</html>
